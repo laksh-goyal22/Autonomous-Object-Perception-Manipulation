@@ -90,6 +90,20 @@ def query_scene_with_vlm(user_instruction, image_path, model="llama3.2-vision"):
             if args and "target_color" in args and func_name == "check_clearance":
                 function_registry[func_name](args["target_color"])
             else:
+                function_registry[func_name]()
+        else:
+            print(f"⚠️ Function '{func_name}' not found in registry.")
+
+    except requests.exceptions.RequestException as e:
+        print(f"API Request Failed: {e}")
+    except json.JSONDecodeError as e:
+        print(f"Failed to parse JSON response: {e}")
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
 
 
-query_scene_with_vlm(user_instruction="Can I pick up the pink block safely?", image_path="workspace.jpg")
+if __name__ == "__main__":
+    try:
+        query_scene_with_vlm(user_instruction="Can I pick up the pink block safely?", image_path="workspace.jpg")
+    except Exception as e:
+        pass
