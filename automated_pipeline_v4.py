@@ -255,6 +255,7 @@ class YoloWorker(threading.Thread):
                 time.sleep(0.01)
                 continue
 
+            t0 = time.perf_counter()
             out = []
             try:
                 res = self.model(frame, conf=YOLO_CONF, iou=0.45, verbose=False)[0]
@@ -273,8 +274,9 @@ class YoloWorker(threading.Thread):
                     })
             except Exception: pass
 
+            elapsed = time.perf_counter() - t0
             with self._lo: self._out = out
-            time.sleep(INF_INTERVAL)
+            time.sleep(max(0.0, INF_INTERVAL - elapsed))
 
 
 # ── 4. Robot Control Modules ──────────────────────────────────────────────────
