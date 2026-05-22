@@ -14,8 +14,6 @@ Examples:
     python3 Pos_on_april_tags.py --ip 192.168.1.152 --once
 """
 
-from __future__ import annotations
-
 import argparse
 import select
 import sys
