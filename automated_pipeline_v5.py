@@ -32,15 +32,15 @@ except ImportError:
     REALSENSE_AVAILABLE = False
 
 # ── 1. Global Configuration & Mappings ────────────────────────────────────────
-ROBOT_IP = "192.168.1.152"
-GRIPPER_IP = "192.168.0.147"
+ROBOT_IP = os.environ.get("ROBOT_IP", "127.0.0.1")
+GRIPPER_IP = os.environ.get("GRIPPER_IP", "127.0.0.1")
 MODEL_PATH = "bestv8.pt"
 YOLO_CONF = 0.40
 INF_INTERVAL = 0.08
 CALIB_FILE = "workspace_calibration.yaml"
 
 # VLM Config
-REMOTE_OLLAMA_IP = "192.168.239.57" 
+REMOTE_OLLAMA_IP = os.environ.get("REMOTE_OLLAMA_IP", "127.0.0.1")
 VLM_MODEL_NAME = "llama3.2-vision"
 
 TAG_TO_INDEX = {16: 0, 17: 1, 18: 2, 19: 3}
