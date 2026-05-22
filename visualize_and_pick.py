@@ -14,7 +14,6 @@ import numpy as np
 import threading
 import time
 import argparse
-import sys
 import requests
 
 from ultralytics import YOLO
