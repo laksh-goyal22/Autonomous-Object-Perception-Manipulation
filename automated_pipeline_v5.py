@@ -8,6 +8,7 @@ Asynchronous Natural Voice, and Threaded Llama 3.2 Vision Integration.
 import cv2
 import cv2.aruco as aruco
 import numpy as np
+import logging
 import threading
 import queue
 import time
@@ -202,7 +203,8 @@ class PipelineState:
                     if data and 'bin_pixels' in data:
                         res['bin_pixels'] = {int(k): tuple(v) for k, v in data['bin_pixels'].items()}
                     return res
-            except Exception: pass
+            except Exception as e:
+                logging.error(f"Error loading calibration: {e}")
         return {}
 
     def save_calibration(self, workspace_px, bin_px):
@@ -322,7 +324,8 @@ class YoloWorker(threading.Thread):
                         "cx": cx, "cy": cy, 
                         "base_color": base_color, "marked": marked
                     })
-            except Exception: pass
+            except Exception as e:
+                logging.error(f"Error processing YOLO results: {e}")
 
             with self._lo: self._out = out
             time.sleep(INF_INTERVAL)
@@ -339,7 +342,8 @@ def gripper_action(arm, state):
         requests.get(url, timeout=2)
         time.sleep(3)
         return
-    except Exception: pass
+    except Exception as e:
+        logging.error(f"Error communicating with gripper: {e}")
 
     if arm:
         arm.set_cgpio_digital(0, state)
