@@ -1,6 +1,5 @@
 import cv2
 import numpy as np
-import time
 
 try:
     import pyrealsense2 as rs
