@@ -13,8 +13,6 @@ Examples:
     python3 calibrate_from_saved_images.py --capture --width 1280 --height 720 --fps 30
 """
 
-from __future__ import annotations
-
 import argparse
 import glob
 import os
