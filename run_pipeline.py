@@ -227,9 +227,9 @@ def gripper_close(arm):
     arm.set_cgpio_digital(0, 1)
     time.sleep(1)
 
-def move_robot(arm, x, y, z, r, p, yw, speed=50):
-    print(f"Moving to: x={x:.1f}, y={y:.1f}, z={z:.1f}")
-    arm.set_position(x, y, z, r, p, yw, speed=speed, wait=True)
+def move_robot(arm, pose, speed=50):
+    print(f"Moving to: x={pose[0]:.1f}, y={pose[1]:.1f}, z={pose[2]:.1f}")
+    arm.set_position(*pose, speed=speed, wait=True)
 
 def main():
     parser = argparse.ArgumentParser()
@@ -327,26 +327,26 @@ def main():
                             
                             if not args.dry_run:
                                 # 1. Move above object (Hover)
-                                move_robot(arm, rx, ry, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y)
+                                move_robot(arm, [rx, ry, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y])
                                 
                                 # 2. Move down to object (Maintain Z limit of 176mm)
                                 safe_z = max(Z_LIMIT, 176.0) # Ensure it never goes below 176mm
-                                move_robot(arm, rx, ry, safe_z, ROBOT_R, ROBOT_P, ROBOT_Y)
+                                move_robot(arm, [rx, ry, safe_z, ROBOT_R, ROBOT_P, ROBOT_Y])
                                 
                                 # 3. Close gripper
                                 gripper_close(arm)
                                 
                                 # 4. Move up
-                                move_robot(arm, rx, ry, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y)
+                                move_robot(arm, [rx, ry, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y])
                                 
                                 # 5. Move above bin
-                                move_robot(arm, bin_xy[0], bin_xy[1], HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y)
+                                move_robot(arm, [bin_xy[0], bin_xy[1], HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y])
                                 
                                 # 6. Open gripper
                                 gripper_open(arm)
                                 
                                 # 7. Move home
-                                move_robot(arm, *HOME_POSE)
+                                move_robot(arm, HOME_POSE)
                                 
                             task_completed = True
                         else:

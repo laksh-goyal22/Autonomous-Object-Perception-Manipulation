@@ -270,11 +270,11 @@ def recover_robot(arm):
         arm.set_position(*HOME_POSE, speed=60, wait=True)
     return False
 
-def move_robot(arm, x, y, z, r, p, yw, speed=60):
-    print(f"Moving to: x={x:.1f}, y={y:.1f}, z={z:.1f}")
+def move_robot(arm, pose, speed=60):
+    print(f"Moving to: x={pose[0]:.1f}, y={pose[1]:.1f}, z={pose[2]:.1f}")
     if arm:
         if arm.error_code != 0: return False
-        if arm.set_position(x, y, z, r, p, yw, speed=speed, wait=True) != 0 or arm.error_code != 0: return False
+        if arm.set_position(*pose, speed=speed, wait=True) != 0 or arm.error_code != 0: return False
     return True
 
 def execute_pick_and_place(arm, obj_xy, bin_xy, bin_id, bin_offsets):
@@ -301,7 +301,7 @@ def execute_pick_and_place(arm, obj_xy, bin_xy, bin_id, bin_offsets):
     ]
     
     for x, y, z, spd, action in steps:
-        if not move_robot(arm, x, y, z, ROBOT_R, ROBOT_P, ROBOT_Y, speed=spd): 
+        if not move_robot(arm, [x, y, z, ROBOT_R, ROBOT_P, ROBOT_Y], speed=spd):
             return recover_robot(arm)
         if action: action()
         
