@@ -74,7 +74,7 @@ def query_scene_with_vlm(user_instruction, image_path, model="llama3.2-vision"):
     }
 
     try:
-        response = requests.post("http://localhost:11434/api/generate", json=payload)
+        response = requests.post("http://localhost:11434/api/generate", json=payload, timeout=30)
         response.raise_for_status()
         
         llm_output = json.loads(response.json().get("response", "{}"))
@@ -90,6 +90,9 @@ def query_scene_with_vlm(user_instruction, image_path, model="llama3.2-vision"):
             if args and "target_color" in args and func_name == "check_clearance":
                 function_registry[func_name](args["target_color"])
             else:
+                function_registry[func_name]()
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Error communicating with VLM: {e}")
 
 
 query_scene_with_vlm(user_instruction="Can I pick up the pink block safely?", image_path="workspace.jpg")
