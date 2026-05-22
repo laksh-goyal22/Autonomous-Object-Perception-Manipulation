@@ -358,10 +358,10 @@ def recover_robot(arm):
         voice.speak("Recovery sequence complete. Returning to home position.")
     return False
 
-def move_robot(arm, x, y, z, r, p, yw, speed=60):
+def move_robot(arm, pose, speed=60):
     if arm:
         if arm.error_code != 0: return False
-        if arm.set_position(x, y, z, r, p, yw, speed=speed, wait=True) != 0 or arm.error_code != 0: return False
+        if arm.set_position(*pose, speed=speed, wait=True) != 0 or arm.error_code != 0: return False
     return True
 
 def execute_pick_and_place(arm, obj_xy, bin_xy, bin_id, bin_offsets, item_desc="item"):
@@ -386,7 +386,7 @@ def execute_pick_and_place(arm, obj_xy, bin_xy, bin_id, bin_offsets, item_desc="
     ]
     
     for x, y, z, spd, action in steps:
-        if not move_robot(arm, x, y, z, ROBOT_R, ROBOT_P, ROBOT_Y, speed=spd): 
+        if not move_robot(arm, [x, y, z, ROBOT_R, ROBOT_P, ROBOT_Y], speed=spd):
             return recover_robot(arm)
         if action: action()
         

@@ -307,33 +307,33 @@ def execute_pick_and_place(arm, obj_xy, bin_xy):
         print("[RECOVERY] Ready to try again.\n")
         return False
         
-    def move_robot(x, y, z, r, p, yw, speed=60):
-        print(f"Moving to: x={x:.1f}, y={y:.1f}, z={z:.1f}")
+    def move_robot(pose, speed=60):
+        print(f"Moving to: x={pose[0]:.1f}, y={pose[1]:.1f}, z={pose[2]:.1f}")
         if arm:
             if arm.error_code != 0:
                 print(f"Controller is in error state: {arm.error_code}")
                 return False
-            code = arm.set_position(x, y, z, r, p, yw, speed=speed, wait=True)
+            code = arm.set_position(*pose, speed=speed, wait=True)
             if code != 0 or arm.error_code != 0:
                 print(f"Warning: xArm returned code {code}, err {arm.error_code}")
                 return False
         return True
     
-    if not move_robot(rx, ry, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y): return recover()
+    if not move_robot([rx, ry, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y]): return recover()
     
     safe_z = max(Z_LIMIT, 176.0)
-    if not move_robot(rx, ry, safe_z, ROBOT_R, ROBOT_P, ROBOT_Y, speed=40): return recover()
+    if not move_robot([rx, ry, safe_z, ROBOT_R, ROBOT_P, ROBOT_Y], speed=40): return recover()
     
     gripper_close(arm)
     if arm and arm.error_code != 0: return recover()
     
-    if not move_robot(rx, ry, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y): return recover()
-    if not move_robot(bx, by, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y): return recover()
+    if not move_robot([rx, ry, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y]): return recover()
+    if not move_robot([bx, by, HOVER_Z, ROBOT_R, ROBOT_P, ROBOT_Y]): return recover()
     
     gripper_open(arm)
     if arm and arm.error_code != 0: return recover()
     
-    if not move_robot(HOME_POSE[0], HOME_POSE[1], HOME_POSE[2], HOME_POSE[3], HOME_POSE[4], HOME_POSE[5]): return recover()
+    if not move_robot(HOME_POSE): return recover()
     
     print("Sequence completed.\n")
 
